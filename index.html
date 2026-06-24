@@ -2,65 +2,265 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>50th Anniversary Guest Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dadu & Dadi's 50th Anniversary</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f7f9fa; color: #333; margin: 0; padding: 20px; }
-        .container { max-width: 800px; margin: 0 auto; }
-        header { text-align: center; margin-bottom: 30px; }
-        h1 { color: #b58d3d; margin-bottom: 5px; }
-        .counter-card { background-color: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; padding: 20px; margin-bottom: 25px; border-top: 5px solid #b58d3d; }
-        .counter-card h2 { margin: 0; color: #666; font-size: 1.2rem; }
-        .counter-number { font-size: 3.5rem; font-weight: bold; color: #b58d3d; margin: 10px 0 0 0; }
-        .form-inline { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; gap: 15px; margin-bottom: 25px; }
-        .form-group { flex: 1; display: flex; flex-direction: column; }
-        .form-group.short { flex: 0 0 100px; }
-        label { font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
-        input { padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; -webkit-appearance: none; }
-        button { padding: 12px 20px; background-color: #b58d3d; color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; align-self: flex-end; font-weight: bold; }
-        button:hover { background-color: #967330; }
-        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        th, td { padding: 14px 15px; text-align: left; }
-        th { background-color: #f1f1f1; color: #555; font-weight: 600; }
-        tr:nth-child(even) { background-color: #f9f9f9; }
-        .action-btn { background: none; border: none; color: #cc0000; cursor: pointer; font-size: 0.9rem; }
-        .clear-btn { background-color: #f4f4f4; color: #555; border: 1px solid #ccc; padding: 8px 12px; border-radius: 6px; cursor: pointer; float: right; margin-top: 15px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a; /* Premium dark navy background */
+            color: #f8fafc;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .app-container {
+            width: 100vw;
+            height: 100vh;
+            max-width: 1000px;
+            max-height: 900px;
+            background-color: #1e293b; /* Sleek card background */
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        @media (min-width: 1024px) {
+            .app-container {
+                height: 90vh;
+                border-radius: 16px;
+                border: 1px solid #334155;
+            }
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        .title-area h1 {
+            color: #fbbf24; /* Warm Gold */
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 4px;
+        }
+        .title-area p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+        .counter-badge {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            padding: 10px 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+        .counter-badge span {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #a7f3d0;
+        }
+        .counter-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .form-panel {
+            background-color: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+        }
+        .form-inline {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group.short {
+            flex: 0 0 110px;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        input {
+            padding: 14px;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+        input:focus {
+            border-color: #fbbf24;
+        }
+        input::placeholder {
+            color: #64748b;
+        }
+        button.submit-btn {
+            padding: 14px 28px;
+            background-color: #fbbf24;
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        button.submit-btn:hover {
+            background-color: #f59e0b;
+            transform: translateY(-1px);
+        }
+        button.submit-btn:active {
+            transform: translateY(0);
+        }
+        .table-container {
+            flex: 1;
+            overflow-y: auto;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            background-color: #1e293b;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #334155;
+        }
+        td {
+            padding: 16px 20px;
+            color: #cbd5e1;
+            border-bottom: 1px solid #1e293b;
+            font-size: 1rem;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:nth-child(even) {
+            background-color: rgba(30, 41, 59, 0.4);
+        }
+        .guest-name {
+            color: #f8fafc;
+            font-weight: 600;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .action-btn:hover {
+            text-decoration: underline;
+        }
+        footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .clear-btn {
+            background: none;
+            color: #64748b;
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .clear-btn:hover {
+            color: #f1f5f9;
+            background-color: #334155;
+        }
     </style>
 </head>
 <body>
-<div class="container">
+
+<div class="app-container">
     <header>
-        <h1>✨ Grandparents' 50th Anniversary ✨</h1>
-        <p>Guest Check-In Portal</p>
+        <div class="title-area">
+            <h1>✨ Dadu and Dadi’s 50th Anniversary ✨</h1>
+            <p>Live Guest Attendance Portal</p>
+        </div>
+        <div class="counter-badge">
+            <span>Total Checked In</span>
+            <div class="counter-number" id="total-count">0</div>
+        </div>
     </header>
-    <div class="counter-card">
-        <h2>Total Attendance</h2>
-        <div class="counter-number" id="total-count">0</div>
+
+    <div class="form-panel">
+        <form class="form-inline" id="guest-form" onsubmit="addGuest(event)">
+            <div class="form-group">
+                <label for="name">Guest / Family Name</label>
+                <input type="text" id="name" placeholder="Enter full name or family group..." required autocomplete="off">
+            </div>
+            <div class="form-group short">
+                <label for="size">Party Size</label>
+                <input type="number" id="size" value="1" min="1">
+            </div>
+            <button type="submit" class="submit-btn">Check In Guest</button>
+        </form>
     </div>
-    <form class="form-inline" id="guest-form" onsubmit="addGuest(event)">
-        <div class="form-group">
-            <label for="name">Guest / Family Name</label>
-            <input type="text" id="name" placeholder="e.g., Jane Doe" required autocomplete="off">
-        </div>
-        <div class="form-group short">
-            <label for="size">Size</label>
-            <input type="number" id="size" value="1" min="1">
-        </div>
-        <button type="submit">Check In</button>
-    </form>
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Party Size</th>
-                <th>Time Arrived</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody id="guest-table-body"></tbody>
-    </table>
-    <button class="clear-btn" onclick="clearAllData()">Reset List</button>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Guest Details</th>
+                    <th>Party Size</th>
+                    <th>Arrival Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="guest-table-body"></tbody>
+        </table>
+    </div>
+
+    <footer>
+        <button class="clear-btn" onclick="clearAllData()">Reset Entire Registry</button>
+    </footer>
 </div>
+
 <script>
     let guests = JSON.parse(localStorage.getItem('anniversary_guests')) || [];
     function updateUI() {
@@ -68,13 +268,13 @@
         const totalCountEl = document.getElementById('total-count');
         tableBody.innerHTML = '';
         if (guests.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #888;">No guests checked in yet.</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 40px;">No guests have been registered yet.</td></tr>`;
         } else {
             [...guests].reverse().forEach((guest, index) => {
                 const actualIndex = guests.length - 1 - index; 
                 tableBody.innerHTML += `
                     <tr>
-                        <td><strong>${guest.name}</strong></td>
+                        <td class="guest-name">${guest.name}</td>
                         <td>${guest.size}</td>
                         <td>${guest.time}</td>
                         <td><button class="action-btn" onclick="deleteGuest(${actualIndex})">Remove</button></td>
@@ -99,14 +299,14 @@
         }
     }
     function deleteGuest(index) {
-        if(confirm("Remove this entry?")) {
+        if(confirm("Are you sure you want to remove this entry?")) {
             guests.splice(index, 1);
             localStorage.setItem('anniversary_guests', JSON.stringify(guests));
             updateUI();
         }
     }
     function clearAllData() {
-        if (confirm("Clear the entire list?")) {
+        if (confirm("⚠️ CRITICAL WARNING:\nThis will completely erase the guest list and set the counter back to 0. This cannot be undone.\n\nProceed anyway?")) {
             guests = [];
             localStorage.removeItem('anniversary_guests');
             updateUI();
