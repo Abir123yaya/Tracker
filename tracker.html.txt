@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50th Anniversary Guest Tracker</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f7f9fa; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { color: #b58d3d; margin-bottom: 5px; }
+        .counter-card { background-color: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; padding: 20px; margin-bottom: 25px; border-top: 5px solid #b58d3d; }
+        .counter-card h2 { margin: 0; color: #666; font-size: 1.2rem; }
+        .counter-number { font-size: 3.5rem; font-weight: bold; color: #b58d3d; margin: 10px 0 0 0; }
+        .form-inline { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; gap: 15px; margin-bottom: 25px; }
+        .form-group { flex: 1; display: flex; flex-direction: column; }
+        .form-group.short { flex: 0 0 100px; }
+        label { font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+        input { padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; -webkit-appearance: none; }
+        button { padding: 12px 20px; background-color: #b58d3d; color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; align-self: flex-end; font-weight: bold; }
+        button:hover { background-color: #967330; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        th, td { padding: 14px 15px; text-align: left; }
+        th { background-color: #f1f1f1; color: #555; font-weight: 600; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .action-btn { background: none; border: none; color: #cc0000; cursor: pointer; font-size: 0.9rem; }
+        .clear-btn { background-color: #f4f4f4; color: #555; border: 1px solid #ccc; padding: 8px 12px; border-radius: 6px; cursor: pointer; float: right; margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>✨ Grandparents' 50th Anniversary ✨</h1>
+        <p>Guest Check-In Portal</p>
+    </header>
+    <div class="counter-card">
+        <h2>Total Attendance</h2>
+        <div class="counter-number" id="total-count">0</div>
+    </div>
+    <form class="form-inline" id="guest-form" onsubmit="addGuest(event)">
+        <div class="form-group">
+            <label for="name">Guest / Family Name</label>
+            <input type="text" id="name" placeholder="e.g., Jane Doe" required autocomplete="off">
+        </div>
+        <div class="form-group short">
+            <label for="size">Size</label>
+            <input type="number" id="size" value="1" min="1">
+        </div>
+        <button type="submit">Check In</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Party Size</th>
+                <th>Time Arrived</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="guest-table-body"></tbody>
+    </table>
+    <button class="clear-btn" onclick="clearAllData()">Reset List</button>
+</div>
+<script>
+    let guests = JSON.parse(localStorage.getItem('anniversary_guests')) || [];
+    function updateUI() {
+        const tableBody = document.getElementById('guest-table-body');
+        const totalCountEl = document.getElementById('total-count');
+        tableBody.innerHTML = '';
+        if (guests.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #888;">No guests checked in yet.</td></tr>`;
+        } else {
+            [...guests].reverse().forEach((guest, index) => {
+                const actualIndex = guests.length - 1 - index; 
+                tableBody.innerHTML += `
+                    <tr>
+                        <td><strong>${guest.name}</strong></td>
+                        <td>${guest.size}</td>
+                        <td>${guest.time}</td>
+                        <td><button class="action-btn" onclick="deleteGuest(${actualIndex})">Remove</button></td>
+                    </tr>`;
+            });
+        }
+        totalCountEl.textContent = guests.reduce((sum, g) => sum + g.size, 0);
+    }
+    function addGuest(event) {
+        event.preventDefault();
+        const nameInput = document.getElementById('name');
+        const sizeInput = document.getElementById('size');
+        const name = nameInput.value.trim();
+        const size = parseInt(sizeInput.value) || 1;
+        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (name) {
+            guests.push({ name, size, time: timeStr });
+            localStorage.setItem('anniversary_guests', JSON.stringify(guests));
+            nameInput.value = '';
+            sizeInput.value = '1';
+            updateUI();
+        }
+    }
+    function deleteGuest(index) {
+        if(confirm("Remove this entry?")) {
+            guests.splice(index, 1);
+            localStorage.setItem('anniversary_guests', JSON.stringify(guests));
+            updateUI();
+        }
+    }
+    function clearAllData() {
+        if (confirm("Clear the entire list?")) {
+            guests = [];
+            localStorage.removeItem('anniversary_guests');
+            updateUI();
+        }
+    }
+    updateUI();
+</script>
+</body>
+</html>
