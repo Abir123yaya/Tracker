@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,8 +13,8 @@
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: #0f172a; /* Premium dark navy background */
-            color: #f8fafc;
+            background-color: #f1f5f9; /* Soft, light gray background */
+            color: #1e293b; /* Dark text for easy reading */
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -25,44 +26,44 @@
             height: 100vh;
             max-width: 1000px;
             max-height: 900px;
-            background-color: #1e293b; /* Sleek card background */
+            background-color: #ffffff; /* Crisp white panel */
             display: flex;
             flex-direction: column;
             padding: 30px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
         @media (min-width: 1024px) {
             .app-container {
                 height: 90vh;
                 border-radius: 16px;
-                border: 1px solid #334155;
+                border: 1px solid #e2e8f0;
             }
         }
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #334155;
+            border-bottom: 2px solid #e2e8f0;
             padding-bottom: 20px;
             margin-bottom: 25px;
         }
         .title-area h1 {
-            color: #fbbf24; /* Warm Gold */
+            color: #b58d3d; /* Elegant deep anniversary gold */
             font-size: 1.8rem;
             font-weight: 700;
             letter-spacing: -0.025em;
             margin-bottom: 4px;
         }
         .title-area p {
-            color: #94a3b8;
+            color: #64748b;
             font-size: 0.95rem;
         }
         .counter-badge {
-            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            background: linear-gradient(135deg, #d4af37 0%, #b58d3d 100%); /* Golden gradient */
             padding: 10px 24px;
             border-radius: 12px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+            box-shadow: 0 4px 12px rgba(181, 141, 61, 0.2);
         }
         .counter-badge span {
             display: block;
@@ -70,7 +71,8 @@
             text-transform: uppercase;
             font-weight: 700;
             letter-spacing: 0.05em;
-            color: #a7f3d0;
+            color: #ffffff;
+            opacity: 0.9;
         }
         .counter-number {
             font-size: 2rem;
@@ -78,11 +80,11 @@
             color: #ffffff;
         }
         .form-panel {
-            background-color: #0f172a;
+            background-color: #f8fafc; /* Subtle off-white background for inputs */
             padding: 20px;
             border-radius: 12px;
             margin-bottom: 25px;
-            border: 1px solid #334155;
+            border: 1px solid #e2e8f0;
         }
         .form-inline {
             display: flex;
@@ -101,31 +103,32 @@
             font-weight: 600;
             margin-bottom: 8px;
             font-size: 0.85rem;
-            color: #94a3b8;
+            color: #64748b;
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
         input {
             padding: 14px;
-            background-color: #1e293b;
-            border: 1px solid #475569;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
             font-size: 1rem;
-            color: #fff;
+            color: #1e293b;
             outline: none;
-            transition: border-color 0.2s;
+            transition: all 0.2s;
             -webkit-appearance: none;
         }
         input:focus {
-            border-color: #fbbf24;
+            border-color: #b58d3d;
+            box-shadow: 0 0 0 3px rgba(181, 141, 61, 0.15);
         }
         input::placeholder {
-            color: #64748b;
+            color: #94a3b8;
         }
         button.submit-btn {
             padding: 14px 28px;
-            background-color: #fbbf24;
-            color: #0f172a;
+            background-color: #b58d3d;
+            color: #ffffff;
             border: none;
             border-radius: 8px;
             font-size: 1rem;
@@ -135,7 +138,7 @@
             white-space: nowrap;
         }
         button.submit-btn:hover {
-            background-color: #f59e0b;
+            background-color: #967330;
             transform: translateY(-1px);
         }
         button.submit-btn:active {
@@ -145,8 +148,8 @@
             flex: 1;
             overflow-y: auto;
             border-radius: 12px;
-            border: 1px solid #334155;
-            background-color: #0f172a;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
         }
         table {
             width: 100%;
@@ -154,8 +157,8 @@
             text-align: left;
         }
         th {
-            background-color: #1e293b;
-            color: #94a3b8;
+            background-color: #f8fafc;
+            color: #64748b;
             font-weight: 600;
             font-size: 0.85rem;
             text-transform: uppercase;
@@ -164,22 +167,22 @@
             position: sticky;
             top: 0;
             z-index: 10;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid #e2e8f0;
         }
         td {
             padding: 16px 20px;
-            color: #cbd5e1;
-            border-bottom: 1px solid #1e293b;
+            color: #334155;
+            border-bottom: 1px solid #f1f5f9;
             font-size: 1rem;
         }
         tr:last-child td {
             border-bottom: none;
         }
         tr:nth-child(even) {
-            background-color: rgba(30, 41, 59, 0.4);
+            background-color: #f8fafc;
         }
         .guest-name {
-            color: #f8fafc;
+            color: #1e293b;
             font-weight: 600;
         }
         .action-btn {
@@ -200,8 +203,8 @@
         }
         .clear-btn {
             background: none;
-            color: #64748b;
-            border: 1px solid #334155;
+            color: #94a3b8;
+            border: 1px solid #e2e8f0;
             padding: 8px 16px;
             border-radius: 6px;
             cursor: pointer;
@@ -209,8 +212,9 @@
             transition: all 0.2s;
         }
         .clear-btn:hover {
-            color: #f1f5f9;
-            background-color: #334155;
+            color: #475569;
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
         }
     </style>
 </head>
@@ -268,7 +272,7 @@
         const totalCountEl = document.getElementById('total-count');
         tableBody.innerHTML = '';
         if (guests.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 40px;">No guests have been registered yet.</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #94a3b8; padding: 40px;">No guests have been registered yet.</td></tr>`;
         } else {
             [...guests].reverse().forEach((guest, index) => {
                 const actualIndex = guests.length - 1 - index; 
@@ -316,3 +320,5 @@
 </script>
 </body>
 </html>
+
+```
